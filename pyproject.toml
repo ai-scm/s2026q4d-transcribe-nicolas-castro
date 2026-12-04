@@ -1,0 +1,20 @@
+[project]
+name = "transcribir"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nicolas-castro-blend", email = "nicolas.castro@blend360.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "av<19",
+    "faster-whisper>=1.2.1",
+]
+
+[project.scripts]
+transcribir = "transcribir:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

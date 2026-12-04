@@ -18,6 +18,7 @@ class SubWriter:
         self.path = path
         self.tmp = path.with_name(path.name + ".tmp")
         self._f = None
+        self.count = 0
 
     def __enter__(self):
         self._f = open(self.tmp, "w", encoding="utf-8")
@@ -26,6 +27,7 @@ class SubWriter:
     def write(self, segments: Iterable[tuple[float, float, str]]) -> None:
         for start, end, text in segments:
             self._f.write(f"{_ts(start)},{_ts(end)}\n{text}\n\n")
+            self.count += 1
         self._f.flush()
 
     def __exit__(self, exc_type, exc, tb):

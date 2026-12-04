@@ -1,0 +1,22 @@
+services:
+  transcriptor:
+    build:
+      context: .
+      args:
+        WHISPER_MODEL: ${WHISPER_MODEL:-small}
+    volumes:
+      - ./media:/media
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_LANGUAGE: ${WHISPER_LANGUAGE:-es}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      CHUNK_SECONDS: ${CHUNK_SECONDS:-600}
+      CPU_THREADS: ${CPU_THREADS:-0}
+      VAD_FILTER: ${VAD_FILTER:-true}
+      VAD_THRESHOLD: ${VAD_THRESHOLD:-0.5}
+    deploy:
+      resources:
+        limits:
+          memory: ${MEM_LIMIT:-4g}
+    restart: unless-stopped

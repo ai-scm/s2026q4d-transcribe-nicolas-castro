@@ -16,6 +16,8 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="sobrescribir el .sub si existe")
     parser.add_argument("--language")
     parser.add_argument("--model")
+    parser.add_argument("--no-vad", action="store_true", help="desactivar el filtro de voz (útil para música)")
+    parser.add_argument("--vad-threshold", type=float)
     args = parser.parse_args()
 
     src: Path = args.archivo
@@ -41,6 +43,10 @@ def main() -> int:
         config.language = args.language
     if args.model:
         config.model = args.model
+    if args.no_vad:
+        config.vad_filter = False
+    if args.vad_threshold is not None:
+        config.vad_threshold = args.vad_threshold
 
     try:
         with tempfile.TemporaryDirectory() as tmp:
@@ -57,5 +63,7 @@ def main() -> int:
         print("Interrumpido.", file=sys.stderr)
         return 130
 
-    print(f"Listo: {out}")
+    if writer.count == 0:
+        print("Aviso: no se detectó voz; el .sub quedó vacío. Prueba --no-vad o un --vad-threshold menor.", file=sys.stderr)
+    print(f"Listo: {out} ({writer.count} segmentos)")
     return 0

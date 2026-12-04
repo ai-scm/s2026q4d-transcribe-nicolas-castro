@@ -1,2 +1,7 @@
+import sys
+
+from .cli import main as _main
+
+
 def main() -> None:
-    print("Hello from transcribir!")
+    sys.exit(_main())
